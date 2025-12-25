@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - SoleMate{% endblock %}
+
+{% block content %}
+<style>
+  /* 🔹 Full video background */
+  .video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(0.4);
+  }
+
+  /* 🔹 Dashboard layout */
+  .dashboard-content {
+    position: relative;
+    z-index: 10;
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+    color: white;
+  }
+
+  /* 🔹 Outer glass layer (main container) */
+  .outer-glass {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 18px;
+    padding: 3rem;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  }
+
+  /* 🔹 Inner glass sections */
+  .inner-glass {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+  }
+
+  .inner-glass:hover {
+    background: rgba(255, 145, 77, 0.15);
+    transform: translateY(-6px);
+    box-shadow: 0 8px 35px rgba(255, 145, 77, 0.45);
+  }
+
+  .inner-glass h2 {
+    color: #ff914d;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .inner-glass p {
+    font-size: 1.1rem;
+    color: #f1f1f1;
+  }
+
+  /* 🔹 Buttons */
+  .btn-custom {
+    background-color: rgba(255, 145, 77, 0.3);
+    border: 1px solid #ff914d;
+    color: white;
+    transition: 0.3s ease;
+  }
+
+  .btn-custom:hover {
+    background-color: #ff914d;
+    color: #fff;
+  }
+
+  /* 🔹 Social icons */
+  .social-icons a {
+    color: white;
+    font-size: 1.6rem;
+    margin: 0 0.6rem;
+    transition: 0.3s ease;
+  }
+
+  .social-icons a:hover {
+    color: #ff914d;
+    transform: scale(1.1);
+  }
+
+  /* 🔹 Centering */
+  .text-center {
+    text-align: center;
+  }
+</style>
+
+<!-- 🔹 Background video -->
+<video class="video-bg" autoplay muted loop playsinline>
+  <source src="{{ url_for('static', filename='video/dashboard_bg.mp4') }}" type="video/mp4">
+</video>
+
+<div class="container dashboard-content">
+  <div class="outer-glass">
+
+    <!-- 🔹 Welcome Section -->
+    <div class="inner-glass text-center">
+      <h2>Welcome to SoleMate</h2>
+      <p>Your personalized shoe destination — explore styles, sizes, and colors that fit your vibe.</p>
+      <a href="/home" class="btn btn-custom mt-3">Explore Collection</a>
+    </div>
+
+    <!-- 🔹 About Us -->
+    <div class="inner-glass text-center">
+      <h2>About Us</h2>
+      <p>
+        At <strong>SoleMate</strong>, we believe every step tells a story.  
+        Our mission is to bring comfort, confidence, and creativity to your stride —  
+        with shoes designed to express *your* personality.
+      </p>
+    </div>
+
+    <!-- 🔹 Follow Us -->
+    <div class="inner-glass text-center">
+      <h2>Follow Us</h2>
+      <p>Stay connected for the latest drops, deals, and style inspiration!</p>
+      <div class="social-icons mt-3">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+      </div>
+    </div>
+
+    
+
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}My Cart - SoleMate{% endblock %}
+
+{% block content %}
+<style>
+  .video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.4);
+  }
+
+  .cart-box {
+    background: rgba(255,255,255,0.08);
+    padding: 2rem;
+    border-radius: 12px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    color: white;
+    margin-top: 3rem;
+  }
+
+  .card {
+    background-color: rgba(255,255,255,0.05);
+    backdrop-filter: blur(8px);
+    border: none;
+    color: white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
+  }
+
+  .btn-checkout {
+    background-color: #28a745;
+    color: white;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-checkout:hover {
+    background-color: #218838;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+  }
+
+  .btn-clear {
+    background-color: #dc3545;
+    color: white;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-clear:hover {
+    background-color: #c82333;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+  }
+</style>
+
+<!-- Background Video -->
+<video class="video-bg" autoplay muted loop playsinline>
+  <source src="{{ url_for('static', filename='video/cart_bg.mp4') }}" type="video/mp4">
+</video>
+
+<div class="container cart-box">
+  <h2 class="mb-4 text-center">🛒 Your Cart</h2>
+
+  {% if items %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for item in items %}
+        <div class="col">
+          <div class="card h-100 shadow-lg">
+            <img src="{{ url_for('static', filename='images/' ~ item[5]) }}" class="card-img-top" alt="{{ item[1] }}">
+            <div class="card-body">
+              <h5 class="card-title">{{ item[1] }}</h5>
+              <p class="card-text">
+                Color: {{ item[2] }}<br>
+                Size: {{ item[3] }}<br>
+                <strong>${{ item[4] }}</strong>
+              </p>
+              <form method="POST" action="{{ url_for('remove_from_cart', product_id=item[0]) }}">
+                <button type="submit" class="btn btn-clear w-100">Remove</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="mt-4 text-center">
+      <h4>Total: ${{ total }}</h4>
+      <form method="POST" action="{{ url_for('checkout') }}" class="d-inline">
+        <button type="submit" class="btn btn-checkout me-2">Checkout</button>
+      </form>
+      <form method="POST" action="{{ url_for('clear_cart') }}" class="d-inline">
+        <button type="submit" class="btn btn-clear">Clear Cart</button>
+      </form>
+    </div>
+  {% else %}
+    <p class="text-light text-center mt-4">Your cart is empty!</p>
+    <div class="text-center mt-3">
+      <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light">Back to Dashboard</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+

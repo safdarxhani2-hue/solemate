@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}Welcome to SoleMate{% endblock %}
+
+{% block content %}
+<style>
+  .video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.4);
+  }
+
+  .section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .glass-box {
+    background: rgba(255,255,255,0.08);
+    padding: 2rem;
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    max-width: 800px;
+    margin: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .scroll-section {
+    scroll-snap-align: start;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+  }
+
+  .btn-glass {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    transition: 0.3s ease;
+  }
+
+  .btn-glass:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-3px);
+  }
+
+  .section-alt {
+    background: rgba(0,0,0,0.4);
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+</style>
+
+<video class="video-bg" autoplay muted loop playsinline>
+  <source src="{{ url_for('static', filename='video/dashboard_bg.mp4') }}" type="video/mp4">
+</video>
+
+<!-- Section 1: Hero -->
+<section class="section hero scroll-section">
+  <div class="glass-box">
+    <h1>Step into Style with SoleMate</h1>
+    <p class="lead">Discover premium shoes tailored to your taste.</p>
+    <a href="/dashboard" class="btn-glass mt-3">Explore Now</a>
+  </div>
+</section>
+
+<!-- Section 2: About Us -->
+<section class="section scroll-section">
+  <div class="glass-box">
+    <h2>About SoleMate</h2>
+    <p>
+      SoleMate isn’t just a shoe store — it's your companion in every step.
+      We curate the best sneakers, trainers, and casual wear with passion and purpose.
+    </p>
+  </div>
+</section>
+
+<!-- Section 3: Contact / CTA -->
+<section class="section section-alt scroll-section">
+  <div class="glass-box">
+    <h2>Follow Us</h2>
+    <p>Stay connected for new arrivals and exclusive deals!</p>
+    <p>
+      📸 Instagram: @solemate<br>
+      🐦 Twitter: @solemate_store<br>
+      📧 Email: support@solemate.com
+    </p>
+    <a href="/register" class="btn-glass mt-2">Join Us</a>
+  </div>
+</section>
+
+{% endblock %}
+

@@ -1,0 +1,56 @@
+<!-- Registration page -->
+ {% extends 'base.html' %}
+{% block title %}Register - SoleMate{% endblock %}
+
+{% block content %}
+<style>
+  .video-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.4);
+  }
+
+  .form-overlay {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .register-box {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2rem;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px;
+  }
+</style>
+
+<video class="video-bg" autoplay muted loop playsinline>
+  <source src="{{ url_for('static', filename='video/register_bg.mp4') }}" type="video/mp4">
+</video>
+
+<div class="form-overlay">
+  <div class="register-box">
+    <h3 class="text-center mb-4">Create Your Account</h3>
+    <form method="POST">
+      <div class="mb-3">
+        <input type="email" name="email" class="form-control" placeholder="Email" required>
+      </div>
+      <div class="mb-3">
+        <input type="password" name="password" class="form-control" placeholder="Password" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Register</button>
+    </form>
+    <div class="mt-3 text-center">
+      <a href="/login">Already have an account? Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

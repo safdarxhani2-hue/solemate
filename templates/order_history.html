@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% block title %}Order History – SoleMate{% endblock %}
+
+{% block content %}
+<!-- Video Background -->
+<video class="video-bg" autoplay muted loop playsinline>
+  <source src="{{ url_for('static', filename='video/dashboard_bg.mp4') }}" type="video/mp4">
+</video>
+
+<!-- Hero Overlay -->
+<div class="hero-container">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Your <span>Order History</span></h1>
+    <p class="hero-subtitle">Check all your past orders and details here.</p>
+    <div class="hero-buttons">
+      <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+  </div>
+</div>
+
+<!-- Orders Grid -->
+<div class="container mt-5 mb-5">
+  {% if history %}
+    <div class="orders-grid">
+      {% for item in history %}
+        <div class="order-card">
+          <img src="{{ url_for('static', filename='images/' ~ item['image_url']) }}" alt="{{ item['name'] }}">
+          <div class="order-details">
+            <h4>{{ item['name'] }}</h4>
+            <p>Color: {{ item['color'] }} | Size: {{ item['size'] }}</p>
+            <p>Price: ${{ item['price'] }}</p>
+            <small>Ordered on {{ item['timestamp'] }}</small>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-light text-center mt-4">You have no order history yet.</p>
+  {% endif %}
+</div>
+
+<style>
+.video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.4);
+}
+
+.hero-container {
+  position: relative;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 40px;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom right, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff9f43, #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.hero-title span {
+  color: #ff914d;
+  -webkit-text-fill-color: initial;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: #eaeaea;
+  margin-bottom: 15px;
+}
+
+.hero-buttons a {
+  text-decoration: none;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 10px 25px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+.hero-buttons a:hover {
+  background: #ff6b6b;
+  border-color: #ff6b6b;
+}
+
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.order-card {
+  background: rgba(0,0,0,0.6);
+  border-radius: 12px;
+  overflow: hidden;
+  color: #fff;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.order-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.order-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.order-details {
+  padding: 15px;
+}
+
+.order-details h4 {
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+.order-details p {
+  margin: 2px 0;
+  font-size: 0.95rem;
+}
+
+.order-details small {
+  color: #ccc;
+}
+</style>
+{% endblock %}
+
+

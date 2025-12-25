@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block title %}Admin Panel - SoleMate{% endblock %}
+
+{% block content %}
+<style>
+  .video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.4);
+  }
+
+  .admin-panel {
+    position: relative;
+    z-index: 10;
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+    color: white;
+  }
+
+  .glass-box {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 2rem;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  input, select {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+  }
+
+  .product-img {
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .card {
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    border: none;
+    color: white;
+  }
+
+  .btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+</style>
+
+<!-- 🔹 Background video -->
+<video class="video-bg" autoplay muted loop playsinline>
+  <source src="{{ url_for('static', filename='video/dashboard_bg.mp4') }}" type="video/mp4">
+</video>
+
+<div class="container admin-panel">
+  <div class="glass-box">
+    <h2 class="mb-4 text-center">Admin Panel – Add New Product</h2>
+
+    <!-- 🔹 Add Product Form -->
+    <form method="POST" class="row g-3 mb-5">
+      <div class="col-md-6">
+        <input type="text" name="description" class="form-control" placeholder="Description">
+      </div>
+      <div class="col-md-2">
+        <input type="number" name="stock" class="form-control" placeholder="Stock" min="0">
+      </div>
+
+      <div class="col-md-3">
+        <input type="text" name="name" class="form-control" placeholder="Shoe Name" required>
+      </div>
+      <div class="col-md-2">
+        <input type="text" name="color" class="form-control" placeholder="Color" required>
+      </div>
+      <div class="col-md-1">
+        <input type="text" name="size" class="form-control" placeholder="Size" required>
+      </div>
+      <div class="col-md-2">
+        <input type="number" name="price" class="form-control" placeholder="Price" required>
+      </div>
+      <div class="col-md-3">
+        <input type="text" name="image_url" class="form-control" placeholder="Image URL" required>
+      </div>
+      <div class="col-md-1 d-grid">
+        <button type="submit" class="btn btn-success">Add</button>
+      </div>
+    </form>
+
+    <!-- 🔹 Product List -->
+    <h4 class="mb-4">Current Product Listings</h4>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for product in products %}
+      <div class="col">
+        <div class="card h-100 shadow-lg">
+          <img src="{{ url_for('static', filename='images/' ~ product[5] | replace('/static/images/', '') ) }}"
+               class="card-img-top product-img" alt="Shoe Image">
+          <div class="card-body">
+            <h5 class="card-title">{{ product[1] }}</h5>
+            <p class="card-text">
+              Color: {{ product[2] }}<br>
+              Size: {{ product[3] }}<br>
+              Price: ${{ product[4] }}
+            </p>
+            <div class="d-flex justify-content-between">
+              <a href="/edit-product/{{ product[0] }}" class="btn btn-sm btn-warning">Edit</a>
+              <form method="POST" action="/delete-product/{{ product[0] }}" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="/dashboard" class="btn btn-outline-light">Back to Dashboard</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

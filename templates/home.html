@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% block title %}SoleMate Home{% endblock %}
+
+{% block content %}
+<style>
+  .video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.4);
+  }
+
+  .home-section {
+    position: relative;
+    z-index: 10;
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+    color: white;
+  }
+
+  .glass-box {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 2rem;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .product-img {
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .card {
+    background-color: rgba(255,255,255,0.05);
+    backdrop-filter: blur(8px);
+    border: none;
+    color: white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
+  }
+
+  .btn {
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-cart {
+    background-color: #198754;
+    color: white;
+  }
+  .btn-cart:hover {
+    background-color: #157347;
+  }
+  .btn-view {
+    background-color: #ffc107;
+    color: black;
+  }
+  .btn-view:hover {
+    background-color: #e0a800;
+  }
+</style>
+
+<!-- Background video -->
+<video class="video-bg" autoplay muted loop playsinline>
+  <source src="{{ url_for('static', filename='video/dashboard_bg.mp4') }}" type="video/mp4">
+</video>
+
+<div class="container home-section">
+
+  <div class="glass-box mb-5 text-center">
+    <h2 class="mb-3">Welcome to SoleMate 👟</h2>
+    <p class="lead mb-0">Discover your perfect pair — stylish, trendy, and comfortable.</p>
+  </div>
+
+  <!-- 🔹 Filter Form -->
+  <div class="glass-box mb-4 p-3">
+    <form method="GET" action="{{ url_for('home') }}" class="row g-3 justify-content-center align-items-center">
+      <div class="col-auto">
+        <select name="color" class="form-select">
+          <option value="">All Colors</option>
+          <option value="Black" {% if request.args.get('color') == 'Black' %}selected{% endif %}>Black</option>
+          <option value="White" {% if request.args.get('color') == 'White' %}selected{% endif %}>White</option>
+          <option value="Blue" {% if request.args.get('color') == 'Blue' %}selected{% endif %}>Blue</option>
+        </select>
+      </div>
+      <div class="col-auto">
+        <select name="size" class="form-select">
+          <option value="">All Sizes</option>
+          <option value="6" {% if request.args.get('size') == '6' %}selected{% endif %}>6</option>
+          <option value="7" {% if request.args.get('size') == '7' %}selected{% endif %}>7</option>
+          <option value="8" {% if request.args.get('size') == '8' %}selected{% endif %}>8</option>
+          <option value="9" {% if request.args.get('size') == '9' %}selected{% endif %}>9</option>
+          <option value="10" {% if request.args.get('size') == '10' %}selected{% endif %}>10</option>
+        </select>
+      </div>
+      <div class="col-auto">
+        <input type="number" name="max_price" class="form-control" placeholder="Max Price" min="0" value="{{ request.args.get('max_price', '') }}">
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-success">Filter</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for product in products %}
+    <div class="col">
+      <div class="card h-100 shadow-lg">
+        <img src="{{ url_for('static', filename='images/' ~ product['image_url']) }}"
+             class="card-img-top product-img" alt="{{ product['name'] }}">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ product['name'] }}</h5>
+          <p class="card-text">
+            Color: {{ product['color'] }}<br>
+            Size: {{ product['size'] }}<br>
+            Price: ${{ product['price'] }}
+          </p>
+          <div class="d-flex justify-content-center gap-2">
+            <a href="{{ url_for('add_to_cart', product_id=product['id']) }}" class="btn btn-cart">Add to Cart</a>
+            <a href="{{ url_for('product_detail', product_id=product['id']) }}" class="btn btn-view">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}
+
+
+
