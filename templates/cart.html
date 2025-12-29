@@ -72,6 +72,18 @@
 </video>
 
 <div class="container cart-box">
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} text-center" role="alert">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
   <h2 class="mb-4 text-center">🛒 Your Cart</h2>
 
   {% if items %}
@@ -108,10 +120,8 @@
   {% else %}
     <p class="text-light text-center mt-4">Your cart is empty!</p>
     <div class="text-center mt-3">
-      <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light">Back to Dashboard</a>
+      <a href="{{ url_for('home') }}" class="btn btn-outline-light">Back to Home</a>
     </div>
   {% endif %}
 </div>
 {% endblock %}
-
-

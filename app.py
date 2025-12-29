@@ -195,17 +195,20 @@ def login():
 
     # GET or failed POST
     return render_template('login.html', next=next_url)
+@app.route('/delete-product/<int:product_id>', methods=['POST'])
+def delete_product(product_id):
+    if not is_admin():
+        flash("Access denied: Admins only", "danger")
+        return redirect(url_for('dashboard'))
 
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("DELETE FROM products WHERE id = ?", (product_id,))
+    conn.commit()
+    conn.close()
 
-
-
-
-
-
-
-
-
-
+    flash("✅ Product deleted successfully.", "success")
+    return redirect(url_for('admin'))
 
 
 @app.route('/dashboard', methods=['GET', 'POST'])
@@ -253,7 +256,7 @@ def add_to_cart(product_id):
     conn.commit()
     conn.close()
     flash("Added to cart!", "success")
-    return redirect(url_for('dashboard'))
+    return redirect(url_for('cart'))
 @app.route('/cart')
 def cart():
     if 'user' not in session:
@@ -327,13 +330,13 @@ def admin():
         size = request.form['size']
         price = request.form['price']
         image_url = request.form['image_url']
-        description = request.form['description']  # 👈 new field
-        stock = request.form['stock']              # 👈 new field
+       
+        
 
         c.execute("""
-            INSERT INTO products (name, color, size, price, image_url, description, stock)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        """, (name, color, size, float(price), image_url, description, int(stock)))
+            INSERT INTO products (name, color, size, price, image_url)
+            VALUES (?, ?, ?, ?, ?)
+        """, (name, color, size, float(price), image_url))
 
         conn.commit()
         flash("Product added!", "success")
@@ -473,7 +476,7 @@ def checkout():
     conn.close()
 
     flash("✅ Checkout successful! Order saved to history.", "success")
-    return redirect(url_for('dashboard'))
+    return redirect(url_for('cart'))
 
 @app.route('/order-history')
 def order_history():
